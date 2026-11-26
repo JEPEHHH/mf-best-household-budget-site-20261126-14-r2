@@ -1,0 +1,86 @@
+/* Rumah Ledger — base tokens, shell and typography. */
+:root {
+  --ink: #102a3c;
+  --ink-soft: #46606e;
+  --paper: #f6f4ee;
+  --card: #ffffff;
+  --line: #dfe6e6;
+  --rust: #d97742;
+  --teal: #3d7d8c;
+  --green: #4e8f63;
+  --shadow: 0 10px 30px rgba(16, 42, 60, .07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.18; margin: 0; letter-spacing: -.02em; }
+h1 { font-size: clamp(28px, 3.6vw, 44px); }
+h2 { font-size: 21px; }
+h3 { font-size: 16px; }
+p { margin: 0 0 .6em; }
+a { color: inherit; }
+#shell { max-width: 1240px; margin: 0 auto; padding: 0 22px 40px; }
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 18px 0 16px; border-bottom: 2px solid var(--ink);
+}
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.brandmark {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -.05em;
+}
+.brandtext { font-weight: 800; font-size: 19px; line-height: 1.05; }
+.brandtext small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); letter-spacing: .02em; }
+#nav { display: flex; gap: 4px; flex-wrap: wrap; }
+#nav a {
+  padding: 8px 12px; border-radius: 999px; text-decoration: none;
+  font-size: 14px; font-weight: 600; color: var(--ink-soft);
+}
+#nav a:hover { background: #e9eeed; color: var(--ink); }
+#nav a.active { background: var(--ink); color: #fff; }
+#page { padding-top: 28px; min-height: 68vh; }
+#footer {
+  margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 12px; color: var(--ink-soft);
+}
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .14em; font-size: 11px;
+  font-weight: 800; color: var(--rust); margin-bottom: 8px;
+}
+.lede { color: var(--ink-soft); font-size: 16px; max-width: 64ch; }
+.page-head { margin-bottom: 24px; }
+.hero {
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center;
+  padding: 34px 36px; border-radius: 22px; background: var(--ink); color: #fff;
+  margin-bottom: 22px;
+}
+.hero .eyebrow { color: #f0b58e; }
+.hero .lede { color: #c5d5dd; }
+.hero-panel {
+  background: #ffffff0f; border: 1px solid #ffffff25; border-radius: 16px;
+  padding: 18px 20px;
+}
+.panel-cap, .stat-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.panel-foot { display: flex; justify-content: space-between; color: #c5d5dd; font-size: 12px; }
+.panel-foot strong { color: #fff; }
+.hero-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.button {
+  display: inline-block; border: 0; border-radius: 10px; padding: 11px 18px;
+  background: var(--rust); color: #fff; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+}
+.button:hover { filter: brightness(.95); }
+.button.ghost { background: transparent; border: 1.5px solid currentColor; }
+.hero .button.ghost { color: #fff; border-color: #ffffff66; }
+.button.small { padding: 8px 12px; font-size: 13px; }
+@media (max-width: 820px) {
+  #topbar { align-items: flex-start; flex-direction: column; }
+  .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+}

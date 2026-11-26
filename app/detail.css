@@ -1,0 +1,37 @@
+/* Rumah Ledger — budget/goal cards, ring panel and guide page. */
+.ring-panel { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; margin-bottom: 18px; }
+.ring-wrap { display: grid; place-items: center; }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 16px; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend b { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 12px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.budget-card, .goal-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 17px 18px; box-shadow: var(--shadow);
+}
+.budget-card.over { border-color: #e3a99f; background: #fffaf8; }
+.card-top { display: flex; align-items: center; gap: 8px; }
+.card-value { font-size: 22px; font-weight: 800; margin: 12px 0 9px; letter-spacing: -.03em; }
+.card-value small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.card-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--ink-soft); }
+.inline-form { display: flex; align-items: end; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef1f1; }
+.inline-form label { flex: 1; }
+.inline-form input { padding: 7px 8px; font-size: 13px; }
+.goal-index { font-size: 11px; font-weight: 800; color: var(--teal); background: #eef3f2; border-radius: 6px; padding: 3px 6px; }
+.goal-note { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.three-col h3 { color: var(--teal); margin-bottom: 5px; }
+.three-col p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+.steps li { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid #eef1f1; }
+.steps li:last-child { border: 0; }
+.step-no { font-weight: 800; color: var(--rust); font-size: 14px; padding-top: 2px; }
+.steps p, .terms span { font-size: 13px; color: var(--ink-soft); margin: 3px 0 0; }
+.terms li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eef1f1; }
+.terms li:last-child { border: 0; }
+.callout { background: #eaf0ee; border-style: dashed; }
+.callout p { max-width: 80ch; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .ring-panel { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; gap: 12px; }
+  .legend { grid-template-columns: 1fr; }
+}
